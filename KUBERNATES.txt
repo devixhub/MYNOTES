@@ -1,0 +1,656 @@
+
+KUBERNETES ARCHITECTURE – INTERVIEW NOTES
+Q1. What is Kubernetes Architecture?
+Kubernetes architecture follows a Master-Worker architecture, also known as Control Plane and Worker Node architecture.
+
+It has two main parts:
+1. Control Plane (Master): It manages the entire Kubernetes cluster and makes decisions.
+2. Worker Node: It runs our actual application containers inside Pods.
+In simple words, the Control Plane is the brain of Kubernetes, and Worker Nodes are responsible for running applications.
+Q2. What are the components of the Control Plane?
+There are four main components:
+
+1. API Server (kube-apiserver)
+- API Server is the entry point of Kubernetes.
+- Whenever we execute a kubectl command, the request goes to the API Server.
+- It validates requests and communicates with other Kubernetes components.
+- It also interacts with ETCD to store and retrieve cluster data.
+Example: When I execute kubectl apply -f deployment.yaml, the request first goes to the API Server.
+
+2. ETCD
+- ETCD is a distributed key-value database.
+- It stores Kubernetes cluster information.
+- It maintains configuration, metadata and the desired state of the cluster.
+Example: If I configure 3 replicas of an application, Kubernetes stores that desired configuration in ETCD.
+
+3. Scheduler (kube-scheduler)
+- Scheduler decides which Worker Node should run a newly created Pod.
+- It checks available CPU, memory and scheduling requirements.
+- Then it selects a suitable Worker Node.
+Example: If Worker Node 1 has insufficient RAM but Worker Node 2 has enough RAM, Scheduler can select Worker Node 2.
+
+4. Controller Manager (kube-controller-manager)
+- It monitors the cluster continuously.
+- It checks the actual state against the desired state.
+- If something goes wrong, controllers take corrective action.
+Example: If I need 3 Pods but only 2 are running, the ReplicaSet Controller works to create another Pod.
+Q3. What are the components of a Worker Node?
+Worker Node is the machine where our actual application runs.
+
+It has three important components:
+
+1. Kubelet
+- Kubelet is an agent that runs on every Worker Node.
+- It communicates with the API Server.
+- It receives Pod instructions and ensures that the assigned Pods are running.
+- It also reports node and Pod status.
+Example: When Scheduler assigns a Pod to Worker Node 1, Kubelet ensures that the Pod gets created and runs properly.
+
+2. Kube-proxy
+- Kube-proxy handles network rules on Worker Nodes.
+- It helps route traffic to the correct application Pods through Kubernetes Services.
+- It supports communication between applications.
+Example: If we have 3 backend Pods, Kube-proxy helps route Service traffic to those Pods.
+
+3. Container Runtime
+- Container Runtime is responsible for running containers.
+- It pulls container images and creates and manages containers.
+- Kubernetes commonly uses containerd or CRI-O.
+Example: When a Pod needs an Nginx container, the Container Runtime pulls the image if required and starts the container.
+
+Q4. Explain Kubernetes Architecture with a Real-Time Example.
+Suppose I have an e-commerce application with a React frontend and Java Spring Boot backend.
+
+I want to deploy this application on Kubernetes with 3 frontend replicas and 2 backend replicas.
+
+The workflow is:
+1. First, I create a Deployment YAML file where I define the application image and required replicas.
+2. Then I execute kubectl apply -f deployment.yaml.
+3. The request goes to the API Server, which validates the request.
+4. The desired configuration is stored in ETCD.
+5. Controller Manager ensures that the required Pods are created through the Deployment and ReplicaSet controllers.
+6. Scheduler selects suitable Worker Nodes for the Pods.
+7. Kubelet on those Worker Nodes receives the instructions and communicates with the Container Runtime.
+8. Container Runtime pulls the required images and starts the containers inside Pods.
+9. Kube-proxy helps manage Service networking so traffic can reach the application Pods.
+Finally, our e-commerce application starts running inside the Kubernetes cluster.
+Q5. What happens if a Pod crashes?
+If a Pod crashes, Kubernetes tries to maintain the desired number of replicas.
+
+For example, if I configured 3 replicas and one Pod crashes, the ReplicaSet Controller detects that only 2 replicas are available and works to create another Pod.
+
+This is called Self-Healing.
+Q6. What is the difference between Control Plane and Worker Node?
+Control Plane	Worker Node
+Manages the cluster	Runs applications
+Makes cluster decisions	Executes workloads
+Contains API Server	Contains Kubelet
+Contains ETCD	Contains Container Runtime
+Contains Scheduler	Contains Kube-proxy
+Contains Controller Manager	Runs Pods
+
+Q7. Explain the complete Kubernetes architecture in one answer.
+Interview Answer:
+
+"Kubernetes architecture mainly consists of two parts: Control Plane and Worker Nodes.
+
+The Control Plane manages the entire cluster. It contains four major components: API Server, ETCD, Scheduler and Controller Manager.
+
+API Server is the entry point, ETCD stores cluster information, Scheduler decides where Pods should run, and Controller Manager maintains the desired state.
+
+Worker Nodes are responsible for running our applications. They contain Kubelet, Kube-proxy and Container Runtime.
+
+Kubelet manages Pods, Kube-proxy handles Service networking, and Container Runtime runs containers.
+
+For example, when I deploy an application using kubectl, the request first goes to the API Server. After validation, Kubernetes records the desired state in ETCD. Controllers ensure the required Pods are created, Scheduler selects suitable Worker Nodes, and Kubelet works with the Container Runtime to start the containers.
+
+In this way, Kubernetes manages our applications across multiple Worker Nodes
+
+
+
+
+
+
+
+
+
+
+gcloud container clusters get-credentials myclusterone --zone us-central1-a --project project-a5e0152d-49e4-4939-bfa
+
+get node info 
+=====================
+kubectl get nodes
+
+create the pod
+====================
+kubectl run testpod --image httpd
+
+list/get the info
+=============================
+kubectl get po
+kubectl get po testpod
+kubectl get po testpod -o wide (ip and node info)
+
+delete
+--------------------
+kubectl delete po testpod
+kubectl delete po --all
+
+check the log of the pod
+------------------------------
+kubectl logs httpd
+kubectl describe po podname
+
+LAB-1
+----------------------------------------------------------------------------
+
+KUBERNETES PRACTICAL NOTES
+
+1. CONNECT TO GKE CLUSTER
+
+Command:
+gcloud container clusters get-credentials myclusterone --zone us-central1-a --project project-a5e0152d-49e4-4939-bfa
+
+Explanation:
+- gcloud: Google Cloud CLI.
+- container: Manages GKE.
+- clusters: Refers to Kubernetes clusters.
+- get-credentials: Retrieves cluster credentials and updates kubeconfig.
+- myclusterone: Cluster name.
+- --zone: Specifies cluster zone.
+- --project: Specifies Google Cloud project ID.
+
+Purpose:
+Connects our local machine to a GKE Kubernetes cluster.
+
+2. CHECK NODES
+
+Command:
+kubectl get nodes
+
+Explanation:
+Displays all nodes in the Kubernetes cluster.
+
+Shows:
+- Node name
+- Status
+- Roles
+- Age
+- Kubernetes version
+
+3. DISPLAY DETAILED NODE INFORMATION
+
+Command:
+kubectl get node -o wide
+
+Explanation:
+Displays additional node information.
+
+Shows:
+- Internal IP
+- External IP
+- Operating system
+- Architecture
+- Kernel version
+- Container runtime
+
+NOTE: kubectl get node -o wid is incorrect. Use wide.
+
+4. CHECK PODS
+
+Command:
+kubectl get pod
+
+Explanation:
+Displays Pods in the current namespace.
+
+Shows:
+- Pod name
+- Ready status
+- Running status
+- Restart count
+- Age
+
+5. CLEAR TERMINAL
+
+Command:
+clear
+
+Explanation:
+Clears the terminal screen. Does not delete any resources.
+
+6. CREATE A POD
+
+Command:
+kubectl run testpod --image=httpd
+
+Explanation:
+- kubectl run: Creates a Pod.
+- testpod: Pod name.
+- --image=httpd: Uses Apache HTTP Server image.
+
+Internal workflow:
+1. Request goes to API Server.
+2. Kubernetes creates the Pod object.
+3. Scheduler selects a suitable Worker Node.
+4. Kubelet receives Pod instructions.
+5. Container Runtime pulls the image if needed.
+6. Container starts inside the Pod.
+
+7. VERIFY POD
+
+Command:
+kubectl get pod
+
+Explanation:
+Checks whether the Pod is created and running.
+
+Example:
+NAME      READY   STATUS    RESTARTS   AGE
+testpod   1/1     Running   0          30s
+
+READY 1/1 = One container is ready.
+STATUS Running = Pod is running.
+RESTARTS 0 = No container restarts.
+AGE 30s = Pod age.
+
+8. GET DETAILED POD INFORMATION
+
+Command:
+kubectl get po testpod -o wide
+
+Explanation:
+- po: Short form of Pod.
+- testpod: Specific Pod name.
+- -o wide: Displays additional information.
+
+Shows:
+- Pod IP
+- Worker Node name
+- Pod status
+- Restart count
+
+9. LIST HIDDEN FILES
+
+Command:
+ls -a
+
+Explanation:
+- ls: Lists files and directories.
+- -a: Displays all files, including hidden files.
+
+Linux hidden files start with a dot (.).
+
+Example:
+.bashrc
+.profile
+.ssh
+.kube
+
+10. ENTER KUBERNETES CONFIGURATION DIRECTORY
+
+Command:
+cd .kube/
+
+Explanation:
+Enters the hidden Kubernetes configuration directory.
+
+Location:
+/home/username/.kube/
+
+11. LIST CONFIGURATION FILES
+
+Command:
+ls
+
+Explanation:
+Displays files inside the .kube directory.
+
+Usually contains:
+config
+
+12. VIEW KUBECONFIG FILE
+
+Command:
+cat config
+
+Explanation:
+Displays Kubernetes configuration.
+
+Kubeconfig contains:
+
+- clusters: Kubernetes cluster details.
+- users: Authentication information.
+- contexts: Combines cluster, user and namespace.
+- current-context: Currently selected context.
+- server: Kubernetes API Server endpoint.
+- certificate-authority-data: Cluster CA certificate data.
+
+INTERVIEW ANSWER:
+Kubeconfig is a configuration file used by kubectl to connect to a Kubernetes cluster. It contains cluster details, user authentication and context information.
+
+IMPORTANT:
+Never share kubeconfig publicly because it may contain credentials.
+
+13. IMPORTANT TROUBLESHOOTING COMMANDS
+
+Command:
+kubectl describe pod testpod
+
+Purpose:
+Displays detailed Pod information, configuration and events.
+
+Command:
+kubectl logs testpod
+
+Purpose:
+Displays application logs from the Pod.
+
+14. INTERVIEW QUESTIONS
+
+Q1. What is GKE?
+Answer:
+GKE stands for Google Kubernetes Engine. It is Google's managed Kubernetes service.
+
+Q2. What is kubeconfig?
+Answer:
+It is a configuration file used by kubectl to connect to a Kubernetes cluster.
+
+Q3. Difference between kubectl get pods and kubectl get pods -o wide?
+Answer:
+The normal command displays basic Pod information, whereas -o wide displays additional details like Pod IP and Worker Node name.
+
+Q4. What is a Pod?
+Answer:
+A Pod is the smallest deployable unit in Kubernetes. It contains one or more containers.
+
+Q5. What happens when we execute kubectl run testpod --image=httpd?
+Answer:
+Kubernetes creates a Pod named testpod and runs a container using the Apache HTTP Server image.
+
+15. QUICK REVISION
+
+gcloud get-credentials = Connect to GKE
+kubectl get nodes = Check nodes
+kubectl get pods = Check Pods
+kubectl get node -o wide = Detailed node information
+kubectl run = Create Pod
+kubectl describe = Detailed resource information
+kubectl logs = Check application logs
+ls -a = Show hidden files
+cd .kube/ = Enter Kubernetes configuration directory
+cat config = View kubeconfig
+
+IMPORTANT:
+GKE = Google's managed Kubernetes service.
+Kubernetes = Container orchestration platform.
+Pod = Smallest deployable unit.
+Container = Runs inside a Pod.
+
+
+
+======================================================
+
+KUBERNETES POD TROUBLESHOOTING - PRACTICAL NOTES
+
+1. CHECK POD STATUS
+
+Command:
+kubectl get pods
+
+Purpose:
+Checks whether Pods are running successfully.
+
+Common Pod statuses:
+
+Running = Pod is running.
+Pending = Pod is waiting to be scheduled or started.
+CrashLoopBackOff = Container repeatedly crashes and restarts.
+ImagePullBackOff = Kubernetes cannot pull the container image.
+ErrImagePull = Image download failed.
+CreateContainerConfigError = Container configuration problem.
+OOMKilled = Container was killed due to memory limit.
+Completed = Container finished successfully.
+
+2. STEP 1 - DESCRIBE THE POD
+
+Command:
+kubectl describe pod testpod
+
+Purpose:
+Displays detailed Pod information and events.
+
+Check:
+- Pod status
+- Node name
+- Container state
+- Restart count
+- Events at the bottom
+
+Important:
+Events usually help identify the root cause.
+
+3. STEP 2 - CHECK POD LOGS
+
+Command:
+kubectl logs testpod
+
+Purpose:
+Displays application logs.
+
+If the container restarted, check previous container logs:
+
+kubectl logs testpod --previous
+
+If Pod has multiple containers:
+
+kubectl logs testpod -c container-name
+
+Purpose:
+Finds application errors such as:
+- Application startup failure
+- Database connection failure
+- Configuration errors
+- Missing environment variables
+
+4. STEP 3 - ENTER INSIDE A RUNNING POD
+
+Command:
+kubectl exec -it testpod -- /bin/sh
+
+Purpose:
+Enters the container shell to investigate problems.
+
+If Bash is available:
+
+kubectl exec -it testpod -- /bin/bash
+
+Inside the Pod, execute:
+
+whoami
+hostname
+pwd
+ls -l
+df -h
+free -m
+ps aux
+
+To exit:
+
+exit
+
+NOTE:
+Some minimal container images do not contain Bash. Use /bin/sh if available.
+
+5. STEP 4 - CHECK POD IP AND WORKER NODE
+
+Command:
+kubectl get pod testpod -o wide
+
+Purpose:
+Checks:
+- Pod IP
+- Worker Node
+- Pod status
+
+6. STEP 5 - CHECK CLUSTER EVENTS
+
+Command:
+kubectl get events --sort-by=.metadata.creationTimestamp
+
+Purpose:
+Displays recent Kubernetes events to identify errors.
+
+7. COMMON POD ERRORS AND SOLUTIONS
+
+A. CrashLoopBackOff
+
+Meaning:
+Container starts but repeatedly crashes.
+
+Possible reasons:
+- Application error
+- Incorrect configuration
+- Missing environment variables
+- Application cannot connect to database
+
+Solution:
+1. kubectl describe pod testpod
+2. kubectl logs testpod
+3. kubectl logs testpod --previous
+4. Identify the application error.
+5. Fix configuration or application issue.
+6. Restart or recreate the Pod if required.
+
+B. ImagePullBackOff
+
+Meaning:
+Kubernetes cannot download the container image.
+
+Possible reasons:
+- Incorrect image name
+- Incorrect image tag
+- Private image registry authentication issue
+- Network or registry problem
+
+Solution:
+1. kubectl describe pod testpod
+2. Check image name and tag.
+3. Verify image exists in the registry.
+4. Configure imagePullSecrets if the registry is private.
+5. Update the Deployment or Pod configuration.
+
+C. Pending
+
+Meaning:
+Pod has not been scheduled or cannot start.
+
+Possible reasons:
+- Insufficient CPU or RAM
+- No suitable Worker Node
+- PVC not bound
+- Scheduling restrictions
+
+Solution:
+1. kubectl describe pod testpod
+2. Check Events.
+3. Check node resources:
+   kubectl describe nodes
+4. Fix resource requirements or scheduling constraints.
+5. Resolve storage issues if PVC is pending.
+
+D. OOMKilled
+
+Meaning:
+Container was killed because it exceeded its memory limit.
+
+Solution:
+1. kubectl describe pod testpod
+2. Check memory limits.
+3. Check application memory usage.
+4. Optimize application if necessary.
+5. Increase memory limit if the node has sufficient resources.
+
+E. CreateContainerConfigError
+
+Meaning:
+Kubernetes cannot create the container because of a configuration problem.
+
+Possible reasons:
+- Missing ConfigMap
+- Missing Secret
+- Incorrect environment variable reference
+
+Solution:
+1. kubectl describe pod testpod
+2. Check Events.
+3. Verify ConfigMap and Secret names.
+4. Correct the YAML configuration.
+5. Apply the corrected configuration.
+
+8. STEP 6 - RESTART APPLICATION
+
+If the Pod is managed by a Deployment:
+
+kubectl rollout restart deployment deployment-name
+
+Check rollout status:
+
+kubectl rollout status deployment deployment-name
+
+Check Pods:
+
+kubectl get pods
+
+NOTE:
+Fix the root cause before restarting. Restarting alone does not fix an underlying application or configuration error.
+
+9. STEP 7 - DELETE A POD IF REQUIRED
+
+Command:
+
+kubectl delete pod testpod
+
+Purpose:
+Deletes the specified Pod.
+
+IMPORTANT:
+If the Pod is managed by a Deployment or ReplicaSet, Kubernetes normally creates a replacement Pod automatically.
+
+10. COMPLETE TROUBLESHOOTING WORKFLOW
+
+Step 1: kubectl get pods
+Step 2: kubectl describe pod testpod
+Step 3: kubectl logs testpod
+Step 4: kubectl logs testpod --previous
+Step 5: kubectl get events --sort-by=.metadata.creationTimestamp
+Step 6: Identify the root cause.
+Step 7: Fix application, image, resource or configuration issue.
+Step 8: Restart or update the workload if required.
+Step 9: kubectl get pods
+Step 10: Verify STATUS = Running and READY = 1/1.
+
+INTERVIEW ANSWER:
+
+If a Pod fails in Kubernetes, first I check its status using kubectl get pods. Then I use kubectl describe pod to check detailed information and events. After that, I check application logs using kubectl logs. If the container has restarted, I use kubectl logs --previous to find the previous crash reason. Once I identify the root cause, I fix the application, image, resource or configuration issue and verify that the Pod is running successfully.
+
+IMPORTANT COMMANDS:
+
+kubectl get pods = Check Pod status
+kubectl describe pod = Find Pod events and details
+kubectl logs = Check application logs
+kubectl logs --previous = Check previous container logs
+kubectl exec -it = Enter inside container
+kubectl get events = Check cluster events
+kubectl get nodes = Check Worker Nodes
+kubectl describe nodes = Check node resources
+kubectl rollout restart = Restart Deployment
+kubectl delete pod = Delete Pod
+
+REMEMBER:
+
+First IDENTIFY the error.
+Then CHECK logs and events.
+Next FIND the root cause.
+Then FIX the issue.
+Finally VERIFY the Pod status.
