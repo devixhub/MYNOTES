@@ -1,0 +1,147 @@
+==============================
+1. WHAT IS TALLY?
+==============================
+
+Definition:
+Tally is business accounting software used to record, manage and report a company's financial transactions.
+
+In simple words:
+Tally ek accounting software hai jisme business ke saare hisaab-kitaab manage kiye jaate hain.
+
+Tally is also associated with ERP.
+
+ERP = Enterprise Resource Planning
+
+==============================
+2. MAIN FEATURES OF TALLY
+==============================
+
+1. ACCOUNTING
+   - Dr/Cr Entries (Debit/Credit)
+   - Ledgers
+   - Managing financial transactions
+
+2. INVENTORY
+   - Stock In
+   - Stock Out
+   - Managing business stock
+
+3. GST & TAXATION
+   - GST Returns
+   - E-Invoice
+   - Tax-related records
+
+4. PAYROLL
+   - Employee Salary
+   - Attendance Management
+
+5. BANKING
+   - Cheque Management
+   - Bank Reconciliation
+
+6. REPORTS
+   - Balance Sheet
+   - P&L (Profit & Loss)
+
+==============================
+3. IMPORTANT TERMS
+==============================
+
+1. Accounting:
+   Recording and managing financial transactions.
+
+2. Inventory:
+   Managing goods and stock available in a business.
+
+3. Payroll:
+   Managing employee salaries and attendance.
+
+4. Banking:
+   Managing cheque-related transactions and bank reconciliation.
+
+5. GST:
+   Goods and Services Tax.
+
+6. Balance Sheet:
+   A financial statement showing the financial position of a business.
+
+7. P&L:
+   Profit and Loss statement showing business profit or loss.
+
+8. ERP:
+   Enterprise Resource Planning.
+   
+   
+   ==============================
+1. WHY BUSINESSES USE TALLY
+==============================
+
+There are 6 main reasons why businesses use Tally.
+
+1. EASY TO USE
+   - Simple screens.
+   - Quick to learn.
+   - Easy user interface.
+
+2. FAST DATA ENTRY
+   - Keyboard shortcuts for every voucher.
+   - Faster transaction entry using shortcut keys.
+
+3. GST READY
+   - GST invoices.
+   - GST Returns.
+   - GST Reports.
+   - Built-in GST system.
+
+4. MULTI COMPANY
+   - Manage many companies in one installation.
+   - No need to install separate software for
+     every company.
+
+5. INSTANT REPORTS
+   - Balance Sheet.
+   - Profit & Loss (P&L).
+   - Reports generated in one click.
+
+6. DATA SECURITY
+   - User access control.
+   - Data backup.
+   - Data restore.
+   - Keeps business data safe.
+
+==============================
+2. INTERVIEW QUESTIONS
+==============================
+
+Q1. Why do businesses use Tally?
+
+Answer:
+Businesses use Tally because it is easy to use,
+provides fast data entry, supports GST,
+manages multiple companies, generates instant
+financial reports and provides data security.
+
+Q2. What is Multi Company in Tally?
+
+Answer:
+Multi Company allows users to manage multiple
+companies using a single Tally installation.
+
+Q3. What is Instant Reporting?
+
+Answer:
+Instant Reporting allows users to generate
+financial reports like Balance Sheet and
+Profit & Loss quickly.
+
+Q4. How does Tally provide data security?
+
+Answer:
+Tally provides security through user access
+control, data backup and data restoration.
+
+Q5. What is the benefit of Fast Data Entry?
+
+Answer:
+It saves time by using keyboard shortcuts
+for faster voucher and transaction entry.

@@ -1,0 +1,39 @@
+===== SPREADSHEET IN MS EXCEL =====
+
+1. Spreadsheet:
+A spreadsheet is used to store, organize and calculate data in rows and columns.
+
+2. Types of Spreadsheet:
+- Microsoft Excel
+- Google Sheets
+- LibreOffice Calc
+- Apple Numbers
+- WPS Spreadsheet
+
+3. Rows and Columns:
+- Rows: Horizontal, represented by numbers (1,2,3,4).
+- Columns: Vertical, represented by letters (A,B,C,D).
+- Cell: Intersection of a row and column.
+
+4. AutoFill:
+- Used to fill data automatically in a sequence.
+- Drag the small corner (Fill Handle) of a cell.
+- It follows a sequence or pattern, not random values.
+
+5. Copy Data Between Workbooks:
+- Open both workbooks.
+- Select data and press Ctrl + C.
+- Switch to another workbook.
+- Press Ctrl + V.
+
+6. Selecting Large Data:
+- Ctrl + Shift + Right Arrow = Select data towards right.
+- Ctrl + Shift + Down Arrow = Select data downwards.
+
+===== IMPORTANT SHORTCUTS =====
+
+Ctrl + C = Copy
+Ctrl + V = Paste
+Ctrl + X = Cut
+Ctrl + A = Select All
+Ctrl + Z = Undo
